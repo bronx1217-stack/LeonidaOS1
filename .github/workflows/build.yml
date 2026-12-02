@@ -31,28 +31,7 @@ jobs:
       - name: Generate Clean AndroidManifest.xml
         run: |
           mkdir -p app/src/main
-          python3 -c '
-          import pathlib
-          ns = "http://android.com"
-          xml = f"""<?xml version="1.0" encoding="utf-8"?>
-          <manifest xmlns:android="{ns}">
-              <application
-                  android:allowBackup="true"
-                  android:label="Leonida OS"
-                  android:supportsRtl="true"
-                  android:theme="@android:style/Theme.Material.NoActionBar">
-                  <activity
-                      android:name=".MainActivity"
-                      android:exported="true">
-                      <intent-filter>
-                          <action android:name="android.intent.action.MAIN" />
-                          <category android:name="android.intent.category.LAUNCHER" />
-                      </intent-filter>
-                  </activity>
-              </application>
-          </manifest>"""
-          pathlib.Path("app/src/main/AndroidManifest.xml").write_text(xml)
-          '
+          python3 -c 'import pathlib; c=chr(58); a="android"+c; u="http"+c+"//://android.com"; pathlib.Path("app/src/main/AndroidManifest.xml").write_text(f"<manifest xmlns{c}android=\"{u}\"><application {a}allowBackup=\"true\" {a}label=\"Leonida OS\" {a}supportsRtl=\"true\" {a}theme=\"@android{c}style/Theme.Material.NoActionBar\"><activity {a}name=\".MainActivity\" {a}exported=\"true\"><intent-filter><action {a}name=\"android.intent.action.MAIN\"/><category {a}name=\"android.intent.category.LAUNCHER\"/></intent-filter></activity></application></manifest>")'
 
       - name: Build Debug APK
         run: gradle assembleDebug --no-daemon --stacktrace
